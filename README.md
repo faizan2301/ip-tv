@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IPTV Explorer
 
-## Getting Started
+Production-ready IPTV directory built with Next.js 14 App Router + TypeScript.
 
-First, run the development server:
+## Features
+
+- Fetches channels from public M3U playlists (defaults to IPTV-org).
+- Parses and normalizes channel metadata (`name`, `logo`, `country`, `language`, `category`, `streamUrl`, `tvgId`).
+- Search + filter + sorting UI with responsive dashboard layout.
+- HLS playback page powered by `hls.js`.
+- Server-side cached API route at `/api/channels`.
+- Pagination for large channel sets.
+- Favorites + recently watched in `localStorage` via Zustand persist.
+- Dark mode support.
+
+## Tech Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- TailwindCSS
+- SWR
+- Zustand
+- HLS.js
+- ESLint + Prettier
+
+## Environment
+
+Copy `.env.example` to `.env.local` and adjust values if needed:
+
+```bash
+cp .env.example .env.local
+```
+
+Available env vars:
+
+- `IPTV_PLAYLIST_URL` - M3U playlist URL.
+- `IPTV_CACHE_TTL_SECONDS` - server cache duration in seconds.
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Folder Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+  api/channels/route.ts
+  player/[channelId]/page.tsx
+components/
+  player/channel-player.tsx
+hooks/
+lib/
+store/
+types/
+utils/
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Notes
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This app is intended for public and legal IPTV sources only.
+- Stream availability depends on third-party providers and may change over time.
